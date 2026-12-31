@@ -8,124 +8,273 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
-background:#080510;color:white;
-font-family:Arial,sans-serif;overflow:hidden;
+background:#080510;
+color:white;
+font-family:Arial,sans-serif;
+overflow:hidden;
 }
+
 #sky{
-position:fixed;inset:0;width:100%;height:100%;
-pointer-events:none;z-index:1;
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:1;
 }
+
 .bg{
-position:fixed;inset:0;z-index:-1;
+position:fixed;
+inset:0;
+z-index:-1;
 background:
 radial-gradient(ellipse at 50% 20%,#35133d,transparent 55%),
 radial-gradient(ellipse at 80% 90%,#25102c,transparent 50%),
 #080510;
 }
+
 .page{
-position:absolute;inset:0;display:none;
-align-items:center;justify-content:center;
-flex-direction:column;text-align:center;
-padding:25px 18px 85px;overflow-y:auto;opacity:0;
+position:absolute;
+inset:0;
+display:none;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+padding:25px 18px 85px;
+overflow-y:auto;
+opacity:0;
 }
+
 .page.active{
-display:flex;animation:appear .8s ease forwards;
+display:flex;
+animation:appear .8s ease forwards;
 }
-@keyframes appear{to{opacity:1}}
+
+@keyframes appear{
+to{opacity:1}
+}
+
 .kicker{
-color:#eab5e8;letter-spacing:4px;
-font-size:11px;margin-bottom:18px;
+color:#eab5e8;
+letter-spacing:4px;
+font-size:11px;
+margin-bottom:18px;
 }
+
 h1{
 font-size:clamp(30px,9vw,54px);
 line-height:1.2;
 background:linear-gradient(120deg,#fff,#ff9cda,#f5c77b);
--webkit-background-clip:text;color:transparent;
+-webkit-background-clip:text;
+color:transparent;
 margin-bottom:18px;
 }
-h2{color:#ffc5e9;margin-bottom:16px}
-p{
-color:#e6d5e7;line-height:1.8;
-font-size:15px;max-width:520px;
+
+h2{
+color:#ffc5e9;
+margin-bottom:16px;
 }
+
+p{
+color:#e6d5e7;
+line-height:1.8;
+font-size:15px;
+max-width:520px;
+}
+
 button{
 border:1px solid #f5a8db;
 background:linear-gradient(120deg,#54234f,#a33c7b);
-color:white;border-radius:30px;
-padding:14px 23px;font-size:14px;
-font-weight:bold;margin:12px 5px;
+color:white;
+border-radius:30px;
+padding:14px 23px;
+font-size:14px;
+font-weight:bold;
+margin:12px 5px;
 cursor:pointer;
 box-shadow:0 0 20px #c44c9b44;
-transition:.2s;
+transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;
+animation:buttonAppear .6s ease both;
 }
-button:active{transform:scale(.94)}
+
+button:hover{
+transform:translateY(-3px) scale(1.03);
+box-shadow:0 0 25px #e45ab988;
+filter:brightness(1.15);
+}
+
+button:active{
+transform:scale(.94);
+}
+
+@keyframes buttonAppear{
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:translateY(0)}
+}
+
 .timer{
-display:flex;gap:9px;justify-content:center;
-flex-wrap:wrap;margin:28px 0;
+display:flex;
+gap:9px;
+justify-content:center;
+flex-wrap:wrap;
+margin:28px 0;
 }
+
 .timebox{
-min-width:65px;padding:14px 8px;
+min-width:65px;
+padding:14px 8px;
 border:1px solid #b75b9b;
-border-radius:14px;background:#241329cc;
+border-radius:14px;
+background:#241329cc;
+animation:timerGlow 2s infinite alternate;
 }
+
 .timebox strong{
-display:block;font-size:25px;color:#ffc0e8;
+display:block;
+font-size:25px;
+color:#ffc0e8;
 }
+
 .timebox small{
-font-size:9px;color:#cbb0c9;letter-spacing:1px;
+font-size:9px;
+color:#cbb0c9;
+letter-spacing:1px;
 }
+
+@keyframes timerGlow{
+to{box-shadow:0 0 15px #d65aa955}
+}
+
 .year{
 font-size:clamp(75px,22vw,145px);
-font-weight:900;letter-spacing:-8px;
+font-weight:900;
+letter-spacing:-8px;
 background:linear-gradient(#fff,#ff91d1,#a7479c);
--webkit-background-clip:text;color:transparent;
-animation:glow 2s infinite alternate;
+-webkit-background-clip:text;
+color:transparent;
+animation:glow 2s infinite alternate,yearEnter 1s ease;
 }
+
 @keyframes glow{
 to{filter:drop-shadow(0 0 25px #f18bd9)}
 }
+
+@keyframes yearEnter{
+from{transform:scale(.6);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+
 .photo-frame{
-width:min(78vw,310px);height:350px;
-padding:9px;border:2px solid #e78ac8;
-border-radius:22px;background:#28142d;
-box-shadow:0 0 35px #e45ab955;margin:15px auto;
+width:min(78vw,310px);
+height:350px;
+padding:9px;
+border:2px solid #e78ac8;
+border-radius:22px;
+background:#28142d;
+box-shadow:0 0 35px #e45ab955;
+margin:15px auto;
+animation:photoEnter .9s ease;
 }
+
 .photo-frame img{
-width:100%;height:100%;
-object-fit:cover;border-radius:15px;
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:15px;
 }
+
+@keyframes photoEnter{
+from{opacity:0;transform:scale(.92)}
+to{opacity:1;transform:scale(1)}
+}
+
 .letter{
 width:min(100%,540px);
-background:#211327dd;border:1px solid #9e4b82;
-border-radius:20px;padding:22px 18px;
-text-align:left;line-height:2;color:#f6ddec;
-font-size:14px;white-space:pre-line;
+background:#211327dd;
+border:1px solid #9e4b82;
+border-radius:20px;
+padding:22px 18px;
+text-align:left;
+line-height:2;
+color:#f6ddec;
+font-size:14px;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+height:auto;
+max-height:none;
 }
+
+#letterPage{
+justify-content:flex-start;
+padding-top:35px;
+padding-bottom:45px;
+}
+
+#finalPage{
+justify-content:flex-start;
+padding-top:35px;
+padding-bottom:85px;
+}
+
 .music-bar{
-position:fixed;bottom:12px;left:50%;
-transform:translateX(-50%);z-index:10;
-display:none;background:#211329ee;
+position:fixed;
+bottom:12px;
+left:50%;
+transform:translateX(-50%);
+z-index:10;
+display:none;
+background:#211329ee;
 border:1px solid #bd6a9f;
-padding:8px 13px;border-radius:25px;
-align-items:center;gap:8px;white-space:nowrap;
+padding:8px 13px;
+border-radius:25px;
+align-items:center;
+gap:8px;
+white-space:nowrap;
 }
+
 .music-bar button{
-margin:0;padding:8px 13px;font-size:11px;
+margin:0;
+padding:8px 13px;
+font-size:11px;
 }
+
 #startGate{
-position:fixed;inset:0;z-index:20;
+position:fixed;
+inset:0;
+z-index:20;
 background:#090510f5;
-display:flex;align-items:center;
-justify-content:center;flex-direction:column;
-padding:25px;text-align:center;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+padding:25px;
+text-align:center;
 }
+
 .hidden{display:none!important}
-.fade-note{color:#bd9ab9;font-size:12px;margin-top:12px}
+
+.fade-note{
+color:#bd9ab9;
+font-size:12px;
+margin-top:12px;
+}
+
+@media(max-height:650px){
+.photo-frame{
+height:260px;
+}
+#letterPage,#finalPage{
+justify-content:flex-start;
+}
+}
 </style>
 </head>
 
 <body>
+
 <div class="bg"></div>
 <canvas id="sky"></canvas>
 
@@ -141,6 +290,7 @@ padding:25px;text-align:center;
 <div class="timebox"><strong id="minutes">00</strong><small>MINUTES</small></div>
 <div class="timebox"><strong id="seconds">00</strong><small>SECONDS</small></div>
 </div>
+
 <p class="fade-note">A new year, a new chapter, and a special surprise. 💗</p>
 </section>
 
@@ -157,8 +307,10 @@ padding:25px;text-align:center;
 <div class="kicker">A LITTLE MUSIC FOR YOU</div>
 <h1>OUR SPECIAL MOMENT 🎶</h1>
 <p>Let's make this New Year even more beautiful with our song.</p>
+
 <button id="musicBtn">♫ PLAY YOUR NEW YEAR MUSIC 🎀</button>
 <p class="fade-note" id="musicStatus">Tap the button to start your music.</p>
+
 <button onclick="showPage('memories')">NEXT — OUR MEMORIES 💗</button>
 </section>
 
@@ -166,10 +318,17 @@ padding:25px;text-align:center;
 <section class="page" id="memories">
 <div class="kicker">A LITTLE PIECE OF HAPPINESS</div>
 <h1>MY FAVOURITE PERSON</h1>
+
 <div class="photo-frame">
-<img src="assets/naira-photo.jpg.jpg" alt="Naira's photo">
+<img
+src="naira-photo.jpg.jpg"
+alt="Naira's photo"
+onerror="this.alt='Photo not found. Check filename.';this.style.opacity='.3';"
+>
 </div>
+
 <p>Every little moment becomes special when it has you in it. 🥹💗</p>
+
 <button onclick="showPage('musicPage')">BACK</button>
 <button onclick="showPage('letterPage')">NEXT — A LETTER 💌</button>
 </section>
@@ -208,16 +367,19 @@ padding:25px;text-align:center;
 <!-- FINAL TOGETHER PAGE -->
 <section class="page" id="finalPage">
 <div class="kicker">ONE LAST THING...</div>
-
 <h1>FOREVER TOGETHER 💗</h1>
 
-<img src="./naira-photo.jpg.jpg" alt="Naira's photo" style="display:block;width:100%;max-width:350px;height:auto;margin:20px auto;border-radius:15px;object-fit:cover;">
+<div class="photo-frame">
+<img
+src="together-forever-2027.jpg.jpg"
+alt="Together photo"
+onerror="this.alt='Together photo not found. Check filename.';this.style.opacity='.3';"
+>
 </div>
 
 <h2>MY NAIRA, MY SPECIAL PERSON 🥹❤️</h2>
 
-<div class="letter">
-Jaanu, bas ek saal aur... please mera intezar karna. 🥺💗
+<div class="letter">Jaanu, bas ek saal aur... please mera intezar karna. 🥺💗
 
 LOVE YOU SOOO MUCHHH, MERI JAAN! 🎀
 
@@ -231,12 +393,9 @@ I REALLY HOPE HAMARI YEH WISH JALDI POORI HO.
 
 I LOVE YOU SOOOO MUCH, MY NAIRUUU BABY! 🎀❤️
 
-— Forever yours, Law ⚖️💕
-</div>
+— Forever yours, Law ⚖️💕</div>
 
-<button onclick="showPage('letterPage')">
-READ MY LETTER AGAIN 💌
-</button>
+<button onclick="showPage('letterPage')">READ MY LETTER AGAIN 💌</button>
 </section>
 
 <!-- PERSISTENT MUSIC -->
@@ -272,10 +431,14 @@ function showPage(id){
 document.querySelectorAll(".page").forEach(function(p){
 p.classList.remove("active");
 });
-document.getElementById(id).classList.add("active");
+var page=document.getElementById(id);
+if(page){
+page.classList.add("active");
+page.scrollTop=0;
+}
 }
 
-/* SOUND ENGINE */
+/* AUDIO ENGINE */
 var ctx=null;
 
 function audioReady(){
@@ -288,7 +451,7 @@ if(ctx&&ctx.state==="suspended")ctx.resume();
 }catch(e){}
 }
 
-/* BUTTON CLICK SOUND */
+/* BUTTON SOUND */
 function clickSound(){
 try{
 audioReady();
@@ -298,14 +461,16 @@ var o=ctx.createOscillator();
 var g=ctx.createGain();
 
 o.type="sine";
-o.frequency.value=620;
+o.frequency.setValueAtTime(620,ctx.currentTime);
+o.frequency.exponentialRampToValueAtTime(380,ctx.currentTime+.1);
+
 g.gain.setValueAtTime(.045,ctx.currentTime);
-g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.09);
+g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.12);
 
 o.connect(g);
 g.connect(ctx.destination);
 o.start();
-o.stop(ctx.currentTime+.1);
+o.stop(ctx.currentTime+.13);
 }catch(e){}
 }
 
@@ -313,28 +478,59 @@ document.addEventListener("click",function(e){
 if(e.target.closest("button"))clickSound();
 });
 
-/* COUNTDOWN CLOCK TICK */
+/* COUNTDOWN TICK */
 var clockSoundEnabled=false;
 
 function clockTick(){
 if(!clockSoundEnabled||!ctx)return;
+try{
+var o=ctx.createOscillator();
+var g=ctx.createGain();
+
+o.type="sine";
+o.frequency.value=850;
+
+g.gain.setValueAtTime(.0001,ctx.currentTime);
+g.gain.exponentialRampToValueAtTime(.055,ctx.currentTime+.015);
+g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.10);
+
+o.connect(g);
+g.connect(ctx.destination);
+o.start();
+o.stop(ctx.currentTime+.11);
+}catch(e){}
+}
+
+/* FIREWORK SOUND */
+function fireworkSound(){
+if(!ctx)return;
 
 try{
-var oscillator=ctx.createOscillator();
+var duration=.55;
+var length=ctx.sampleRate*duration;
+var buffer=ctx.createBuffer(1,length,ctx.sampleRate);
+var data=buffer.getChannelData(0);
+
+for(var i=0;i<length;i++){
+data[i]=(Math.random()*2-1)*(1-i/length);
+}
+
+var source=ctx.createBufferSource();
+var filter=ctx.createBiquadFilter();
 var gain=ctx.createGain();
 
-oscillator.type="sine";
-oscillator.frequency.value=850;
+filter.type="lowpass";
+filter.frequency.setValueAtTime(1800,ctx.currentTime);
+filter.frequency.exponentialRampToValueAtTime(250,ctx.currentTime+duration);
 
-gain.gain.setValueAtTime(.0001,ctx.currentTime);
-gain.gain.exponentialRampToValueAtTime(.055,ctx.currentTime+.015);
-gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.10);
+gain.gain.setValueAtTime(.16,ctx.currentTime);
+gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
 
-oscillator.connect(gain);
+source.buffer=buffer;
+source.connect(filter);
+filter.connect(gain);
 gain.connect(ctx.destination);
-
-oscillator.start();
-oscillator.stop(ctx.currentTime+.11);
+source.start();
 }catch(e){}
 }
 
@@ -352,10 +548,17 @@ if(gateOpened)celebrate();
 return;
 }
 
-document.getElementById("days").textContent=String(Math.floor(diff/86400000)).padStart(2,"0");
-document.getElementById("hours").textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,"0");
-document.getElementById("minutes").textContent=String(Math.floor(diff%3600000/60000)).padStart(2,"0");
-document.getElementById("seconds").textContent=String(Math.floor(diff%60000/1000)).padStart(2,"0");
+document.getElementById("days").textContent=
+String(Math.floor(diff/86400000)).padStart(2,"0");
+
+document.getElementById("hours").textContent=
+String(Math.floor(diff%86400000/3600000)).padStart(2,"0");
+
+document.getElementById("minutes").textContent=
+String(Math.floor(diff%3600000/60000)).padStart(2,"0");
+
+document.getElementById("seconds").textContent=
+String(Math.floor(diff%60000/1000)).padStart(2,"0");
 
 clockTick();
 }
@@ -363,7 +566,7 @@ clockTick();
 setInterval(update,1000);
 update();
 
-/* FIREWORKS */
+/* FIREWORKS ENGINE */
 var canvas=document.getElementById("sky");
 var c=canvas.getContext("2d");
 var rockets=[];
@@ -375,6 +578,7 @@ canvas.width=innerWidth*ratio;
 canvas.height=innerHeight*ratio;
 c.setTransform(ratio,0,0,ratio,0,0);
 }
+
 window.addEventListener("resize",resize);
 resize();
 
@@ -396,13 +600,17 @@ var a=Math.random()*Math.PI*2;
 var s=1+Math.random()*4;
 
 particles.push({
-x:x,y:y,
+x:x,
+y:y,
 vx:Math.cos(a)*s,
 vy:Math.sin(a)*s,
 life:65+Math.random()*35,
 color:colors[Math.floor(Math.random()*colors.length)]
 });
 }
+
+/* Sound when fireworks explode */
+fireworkSound();
 }
 
 function animate(){
@@ -470,7 +678,7 @@ count++;
 if(count>=20)clearInterval(launch);
 },350);
 
-/* MUSIC PAGE AFTER FIREWORKS */
+/* Move to music page after fireworks */
 setTimeout(function(){
 showPage("musicPage");
 },11500);
@@ -547,8 +755,13 @@ updateMusicUI();
 musicBtn.addEventListener("click",toggleMusic);
 miniMusicBtn.addEventListener("click",toggleMusic);
 
-song.addEventListener("play",updateMusicUI);
+song.addEventListener("play",function(){
+musicStarted=true;
+updateMusicUI();
+});
+
 song.addEventListener("pause",updateMusicUI);
+
 </script>
 </body>
 </html>
